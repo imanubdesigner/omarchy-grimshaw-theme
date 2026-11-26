@@ -61,18 +61,150 @@
 .cm-header-5, .markdown-rendered h5 { color: var(--text-title-h5); }
 .cm-header-6, .markdown-rendered h6 { color: var(--text-title-h6); }
 
-/* Code blocks */
-.markdown-rendered code {
+/* ===== Code blocks ===== */
+.theme-dark, .theme-light {
+  --omarchy-code-bg: #0f1312;
+  --omarchy-code-badge-bg: #26332d;
+  --code-background: var(--omarchy-code-bg);
+  --code-normal: #b8c2ae;
+  --code-comment: #66746a;
+  --code-keyword: #b0573f;
+  --code-string: #7f966b;
+  --code-function: #6f8f96;
+  --code-value: #c9a63a;
+  --code-operator: #b8c2ae;
+  --code-punctuation: #b8c2ae;
+  --code-property: #6f8f96;
+  --code-tag: #b0573f;
+  --code-important: #c9a63a;
+}
+
+/* Inline code */
+.markdown-rendered code,
+.cm-s-obsidian span.cm-inline-code {
   color: #5c9680;
 }
 
-/* Syntax highlighting */
-.cm-s-obsidian span.cm-keyword { color: #b0573f; }
-.cm-s-obsidian span.cm-string { color: #7f966b; }
-.cm-s-obsidian span.cm-number { color: #c9a63a; }
-.cm-s-obsidian span.cm-comment { color: #66746a; }
-.cm-s-obsidian span.cm-operator { color: #6f8f96; }
-.cm-s-obsidian span.cm-def { color: #6f8f96; }
+/* Block container (reading view + live preview) */
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 .cm-preview-code-block pre {
+  position: relative;
+  background: var(--omarchy-code-bg);
+  border-radius: 14px;
+  padding: 52px 24px 18px 24px;
+  border: none;
+}
+
+.markdown-rendered pre code {
+  background: transparent;
+  color: var(--code-normal);
+  font-size: 0.92em;
+  line-height: 1.75;
+}
+
+/* Language badge (reading view) */
+.markdown-rendered pre[class*="language-"]::before {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 5px 14px;
+  background: var(--omarchy-code-badge-bg);
+  color: #b8c2ae;
+  border-radius: 8px;
+  font-family: var(--font-interface);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.markdown-rendered pre.language-javascript::before,
+.markdown-rendered pre.language-js::before     { content: "JavaScript"; }
+.markdown-rendered pre.language-typescript::before,
+.markdown-rendered pre.language-ts::before     { content: "TypeScript"; }
+.markdown-rendered pre.language-python::before,
+.markdown-rendered pre.language-py::before     { content: "Python"; }
+.markdown-rendered pre.language-lua::before    { content: "Lua"; }
+.markdown-rendered pre.language-bash::before,
+.markdown-rendered pre.language-sh::before,
+.markdown-rendered pre.language-shell::before  { content: "Bash"; }
+.markdown-rendered pre.language-css::before    { content: "CSS"; }
+.markdown-rendered pre.language-html::before   { content: "HTML"; }
+.markdown-rendered pre.language-json::before   { content: "JSON"; }
+.markdown-rendered pre.language-yaml::before,
+.markdown-rendered pre.language-yml::before    { content: "YAML"; }
+.markdown-rendered pre.language-rust::before   { content: "Rust"; }
+.markdown-rendered pre.language-go::before     { content: "Go"; }
+.markdown-rendered pre.language-c::before      { content: "C"; }
+.markdown-rendered pre.language-cpp::before    { content: "C++"; }
+.markdown-rendered pre.language-java::before   { content: "Java"; }
+.markdown-rendered pre.language-markdown::before,
+.markdown-rendered pre.language-md::before     { content: "Markdown"; }
+
+/* Copy button: sits just left of the badge */
+.markdown-rendered pre .copy-code-button {
+  top: 14px;
+  right: 110px;
+  background: transparent;
+  color: var(--text-faint);
+}
+
+/* Live preview / editing: native language flair as badge */
+.markdown-source-view.mod-cm6 .code-block-flair {
+  top: 14px;
+  right: 14px;
+  padding: 5px 14px;
+  background: var(--omarchy-code-badge-bg);
+  color: #b8c2ae;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Live preview: code lines background */
+.markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  background: var(--omarchy-code-bg);
+  color: var(--code-normal);
+}
+
+/* ===== Syntax highlighting ===== */
+
+/* Reading view (Prism tokens) */
+.markdown-rendered .token.keyword,
+.markdown-rendered .token.boolean,
+.markdown-rendered .token.atrule,
+.markdown-rendered .token.selector,
+.markdown-rendered .token.tag          { color: #b0573f; font-weight: 600; }
+.markdown-rendered .token.string,
+.markdown-rendered .token.char,
+.markdown-rendered .token.attr-value   { color: #7f966b; }
+.markdown-rendered .token.number,
+.markdown-rendered .token.constant,
+.markdown-rendered .token.symbol       { color: #c9a63a; }
+.markdown-rendered .token.function,
+.markdown-rendered .token.class-name,
+.markdown-rendered .token.property,
+.markdown-rendered .token.attr-name,
+.markdown-rendered .token.builtin      { color: #6f8f96; }
+.markdown-rendered .token.comment,
+.markdown-rendered .token.prolog,
+.markdown-rendered .token.doctype      { color: #66746a; }
+.markdown-rendered .token.operator,
+.markdown-rendered .token.punctuation,
+.markdown-rendered .token.variable     { color: #b8c2ae; background: transparent; }
+
+/* Editing / live preview (CodeMirror) */
+.cm-s-obsidian span.cm-keyword  { color: #b0573f; font-weight: 600; }
+.cm-s-obsidian span.cm-string,
+.cm-s-obsidian span.cm-string-2 { color: #7f966b; }
+.cm-s-obsidian span.cm-number   { color: #c9a63a; }
+.cm-s-obsidian span.cm-comment  { color: #66746a; }
+.cm-s-obsidian span.cm-operator { color: #b8c2ae; }
+.cm-s-obsidian span.cm-def,
+.cm-s-obsidian span.cm-variable-2,
+.cm-s-obsidian span.cm-property { color: #6f8f96; }
 
 /* Links */
 .markdown-rendered a {
